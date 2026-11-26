@@ -6,7 +6,7 @@ summary: "Smash*It was expensive. We knew it, and so did our customers."
 introduction: ""
 draft: false
 competencies: ["experience-design", "operations", "strategic-planning"]
-connections: [{"to": "satisfaction", "relation": "related", "note": "Customer participation and product design."}, {"to": "mystery-bags", "relation": "related", "note": "Contrasting product experiments at Smash*It."}]
+connections: [{"to": "satisfaction", "relation": "related", "note": "Customer participation and product design."}, {"to": "mystery-bags", "relation": "related", "note": "Contrasting product experiments at Smash*It."}, {"to": "smashit", "relation": "part-of"}]
 ---
 
 Smash*It was expensive. We knew it, and so did our customers.

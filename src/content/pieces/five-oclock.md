@@ -6,7 +6,7 @@ summary: "I wanted to sleep in on Sundays, but I had bills to pay and the liquor
 introduction: ""
 draft: false
 competencies: ["operations", "process-improvement", "strategic-planning"]
-connections: []
+connections: [{"to": "liquor-store", "relation": "part-of"}]
 accomplishments: [{"id": "published-work", "text": "The store was making roughly the same money, and the owners were spending considerably less time there.", "competencies": ["operations", "process-improvement", "strategic-planning"], "default": true}]
 ---
 

@@ -71,7 +71,8 @@ if(payload&&svg){
   const n=byId.get(selected)!,neighbors=near();
   panel.append(html('div',`Selected ${n.type}`,'kicker'),html('h2',n.title),html('div',[n.role,n.chronology?.label,n.stage].filter(Boolean).join(' · '),'meta'),html('p',n.desc));
   if(n.attribution)panel.append(html('p',n.attribution,'meta'));
-  const page=html('a','Read the full page ↗','read-page');page.href=n.url;panel.append(page,html('h3',`Direct connections · ${neighbors.size}`));
+  if(n.url){const page=html('a','Read the full page ↗','read-page');page.href=n.url;panel.append(page);}else panel.append(html('p','Article forthcoming','meta'));
+  panel.append(html('h3',`Direct connections · ${neighbors.size}`));
   for(const id of neighbors){const other=byId.get(id)!;const ties=links.filter(l=>(l.source===n.id&&l.target===id)||(l.target===n.id&&l.source===id));const b=html('button','','related-button');b.type='button';b.append(html('strong',other.name));for(const tie of ties){const label=tie.source===n.id?relations[tie.type].forward:relations[tie.type].reverse;b.append(html('small',`${label}${tie.label?' · '+tie.label:''}`));}b.addEventListener('click',()=>{choose(id,false);shapes.find(s=>s.n.id===id)?.g.focus();});panel.append(b);}
   if(!neighbors.size)panel.append(html('p','This subject stands independently. No connection is required.','meta'));
   const clear=html('button','Clear selection','chip clear-selection');clear.type='button';clear.addEventListener('click',()=>choose(null));panel.append(clear);
@@ -127,6 +128,9 @@ if(payload&&svg){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;reflow();}});
  svg.addEventListener('click',e=>{if(!(e.target as Element).closest('.node')){selected=null;reflow();}});
  motion.addEventListener('change',reflow);
+ const requested=new URLSearchParams(location.search).get('subject');
+ if(requested&&byId.has(requested))selected=requested;
  reflow();
+ document.addEventListener('click',event=>{const link=(event.target as Element).closest<HTMLAnchorElement>('a[href^="/?subject="]');if(!link)return;const id=new URL(link.href).searchParams.get('subject');if(id&&byId.has(id)){event.preventDefault();selected=id;reflow();document.querySelector('#connections')!.scrollIntoView({block:'start'});}});
  document.dispatchEvent(new Event('network:ready'));
 }

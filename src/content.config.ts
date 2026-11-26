@@ -31,6 +31,7 @@ const pieces = defineCollection({
    priority: z.number().default(0),
    supporting: z.string().optional(),
   })).default([]),
+  article: z.boolean().default(true),
   draft: z.boolean().default(true),
   sample: z.boolean().default(false),
   connections: z.array(z.object({

@@ -88,3 +88,7 @@ Competencies currently available: `operations`, `process-improvement`, `experien
 ## Scope of this update
 
 Added 15 optional text fields: subtitle, headline, employer, location, workArrangement, employmentType, recordClass, problem, hypothesis, approach, outcome, lessons, proposition, origin, limitations. No existing field was renamed and no defaults or validation rules were relaxed. The résumé now prefers employer over title when supplied. The three kind templates and general template document the fields. Harbor Studio, Wayfinding, and Clarity demonstrate fictional values; existing body text, relationships, dates, and accomplishments are preserved. No real career history was added.
+
+## Jobs before their articles
+
+Use `draft: false` and `article: false` to include an established Job in the map, chronology, and résumé without generating an article page. Keep its factual summary and confirmed metadata in the same Markdown file; leave its body empty. The detail view shows “Article forthcoming.” When the article is ready, write the body and change `article` to `true` (or omit it). Existing records default to `article: true`. Missing dates remain undated; approximate dates can be described in `period` without invented month positions.

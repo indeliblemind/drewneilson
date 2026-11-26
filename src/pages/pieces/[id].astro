@@ -3,10 +3,11 @@ import {render,type CollectionEntry} from 'astro:content';
 import '../../styles/article.css';
 import Base from '../../layouts/ConnectedWork.astro';
 import ConnectedHeader from '../../components/ConnectedHeader.astro';
+import {hasArticle,pieceUrl} from '../../lib/piece-url';
 import {site} from '../../data/site';
 import SpecimenLabels from '../../components/SpecimenLabels.astro';
 import {getPortfolio,kindLabel,edgeLabel,type Edge} from '../../lib/content';
-export async function getStaticPaths(){const {pieces,edges}=await getPortfolio();return pieces.map(piece=>({params:{id:piece.id},props:{piece,pieces,edges}}));}
+export async function getStaticPaths(){const {pieces,edges}=await getPortfolio();return pieces.filter(hasArticle).map(piece=>({params:{id:piece.id},props:{piece,pieces,edges}}));}
 interface Props{piece:CollectionEntry<'pieces'>;pieces:CollectionEntry<'pieces'>[];edges:Edge[]}
 const {piece,pieces,edges}=Astro.props;const {Content}=await render(piece);
 const introduction=piece.data.introduction ?? piece.data.summary;
@@ -29,7 +30,7 @@ const related=edges.filter(e=>e.source===piece.id||e.target===piece.id);
   <div class="article-prose"><Content/></div>
   <aside class="node-connections" aria-label="Connections">
    <h2>Connections</h2>
-   {related.length ? <ul>{related.map(edge=>{const other=pieces.find(p=>p.id===(edge.source===piece.id?edge.target:edge.source))!;return <li><span class="connection-relation">{edgeLabel(edge,piece.id)}</span><a class="connection-title" href={`/pieces/${other.id}/`}>{other.data.title}</a><small>{kindLabel(other.data.kind)}</small>{edge.label && <p class="connection-note">{edge.label}</p>}</li>;})}</ul>:<p class="connections-empty">This subject stands on its own. A connection isn’t required.</p>}
+   {related.length ? <ul>{related.map(edge=>{const other=pieces.find(p=>p.id===(edge.source===piece.id?edge.target:edge.source))!;return <li><span class="connection-relation">{edgeLabel(edge,piece.id)}</span><a class="connection-title" href={pieceUrl(other)}>{other.data.title}</a><small>{kindLabel(other.data.kind)}</small>{edge.label && <p class="connection-note">{edge.label}</p>}</li>;})}</ul>:<p class="connections-empty">This subject stands on its own. A connection isn’t required.</p>}
    <a class="textlink" href="/#map">Explore the map ↗</a>
   </aside>
  </article>

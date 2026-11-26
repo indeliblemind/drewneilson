@@ -1,11 +1,12 @@
 ---
+import {hasArticle,pieceUrl} from '../lib/piece-url';
 import {site} from '../data/site';
 import type {CollectionEntry} from 'astro:content';
 import {chronology,assignLanes} from '../lib/chronology';
 import {timelineGeometry} from '../lib/timeline-layout';
 interface Props {pieces:CollectionEntry<'pieces'>[]}
 const {pieces}=Astro.props;
-const jobs=pieces.filter(piece=>piece.data.kind==='job').map(piece=>({id:piece.id,name:piece.data.employer?.trim()||piece.data.title,role:piece.data.role||'Role not provided',date:chronology(piece.data.startDate,piece.data.endDate,piece.data.period),period:piece.data.period||'Dates not provided',url:`/pieces/${piece.id}/`}));
+const jobs=pieces.filter(piece=>piece.data.kind==='job').map(piece=>({id:piece.id,name:piece.data.employer?.trim()||piece.data.title,role:piece.data.role||'Role not provided',date:chronology(piece.data.startDate,piece.data.endDate,piece.data.period),period:piece.data.period||'Dates not provided',article:hasArticle(piece),url:pieceUrl(piece)}));
 const dated=assignLanes(jobs.filter(job=>job.date).map(job=>({...job,start:job.date!.start,end:job.date!.end})));
 const undated=jobs.filter(job=>!job.date);
 const start=dated.length?Math.floor(Math.min(...dated.map(job=>job.start))/12)*12:2026*12;
@@ -27,7 +28,7 @@ const ticks=Array.from({length:(end-start)/12+1},(_,i)=>start/12+i);
  {undated.length>0&&<div class="undated-jobs"><span class="note">Dates not provided</span>{undated.map(job=><button type="button" class="chip" data-job-id={job.id} aria-pressed="false" aria-label={`${job.name} · ${job.role} · ${job.period}`} aria-describedby={`chronology-info-${job.id}`}>{job.name}</button>)}</div>}
  <div class="chronology-info" hidden={!jobs.length} aria-label="Job details">
   <p class="chronology-info-prompt">Hover, focus, or select a role for employer, title, dates, and supporting work.</p>
-  {jobs.map(job=><div class="chronology-info-item" id={`chronology-info-${job.id}`} data-chronology-info={job.id} aria-hidden="true"><div><strong>{job.name}</strong><span>{job.role}</span></div><div><span>{job.date?.label||job.period}</span><a href={job.url}>Read the full page ↗</a></div></div>)}
+  {jobs.map(job=><div class="chronology-info-item" id={`chronology-info-${job.id}`} data-chronology-info={job.id} aria-hidden="true"><div><strong>{job.name}</strong><span>{job.role}</span></div><div><span>{job.date?.label||job.period}</span>{job.article?<a href={job.url}>Read the full page ↗</a>:<span>Article forthcoming</span>}</div></div>)}
  </div>
  <noscript><p>Focus or hover a role for its full details. Its article is also available in Browse all subjects.</p></noscript>
 </section>

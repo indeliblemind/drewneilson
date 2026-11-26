@@ -6,7 +6,7 @@ summary: "I was the first employee Booyah Advertising hired after the department
 introduction: ""
 draft: false
 competencies: ["operations", "process-improvement", "communication"]
-connections: [{"to": "five-oclock", "relation": "related", "note": "Questioning recurring work: automation versus removing hours."}]
+connections: [{"to": "five-oclock", "relation": "related", "note": "Questioning recurring work: automation versus removing hours."}, {"to": "booyah-1", "relation": "part-of"}]
 accomplishments: [{"id": "reporting-time", "text": "Before long, what had taken two hours was down to about five minutes.", "competencies": ["operations", "process-improvement", "communication"], "default": true}]
 ---
 

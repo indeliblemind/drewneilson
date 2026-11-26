@@ -1,4 +1,5 @@
 ---
+import {hasArticle,pieceUrl} from '../lib/piece-url';
 import {site} from '../data/site';
 import Layout from '../layouts/ConnectedWork.astro';
 import ConnectedHeader from '../components/ConnectedHeader.astro';
@@ -8,7 +9,7 @@ import {getPortfolio} from '../lib/content';
 import {chronology} from '../lib/chronology';
 import CareerChronology from '../components/CareerChronology.astro';
 const {pieces,edges}=await getPortfolio();
-const nodes=pieces.map(piece=>({id:piece.id,name:piece.data.label??piece.data.title,title:piece.data.title,type:piece.data.kind,desc:piece.data.summary,role:piece.data.role??'',stage:piece.data.status??'',attribution:piece.data.attribution??'',url:`/pieces/${piece.id}/`,chronology:piece.data.kind==='job'?chronology(piece.data.startDate,piece.data.endDate,piece.data.period):null}));
+const nodes=pieces.map(piece=>({id:piece.id,name:piece.data.label??piece.data.title,title:piece.data.title,type:piece.data.kind,desc:piece.data.summary,role:piece.data.role??'',stage:piece.data.status??'',attribution:piece.data.attribution??'',url:hasArticle(piece)?pieceUrl(piece):'',chronology:piece.data.kind==='job'?chronology(piece.data.startDate,piece.data.endDate,piece.data.period):null}));
 const browseGroups=(['job','project','idea'] as const).map(kind=>({
  title:kind==='job'?'Jobs':kind==='project'?'Projects':'Ideas',
  nodes:pieces.filter(piece=>piece.data.kind===kind).sort((a,b)=>{
@@ -28,7 +29,7 @@ const payload={nodes,links:edges,overviewNote:site.demo?'This is the existing fi
   <div class="map-layout"><div><div class="map-stage"><svg id="network" viewBox="0 0 820 520" role="group" aria-label="Interactive network of Jobs, Projects, and Ideas"><g id="edges"/><g id="nodes"/></svg><div class="map-hint">Select a timeline bar or map node · The map settles into a new arrangement</div></div><div class="legend"><span><i class="swatch" style="background:var(--job)"/>Job</span><span><i class="swatch" style="background:var(--project)"/>Project</span><span><i class="swatch" style="background:var(--idea)"/>Idea</span><span>Outlined = selected · Faded = unrelated</span></div></div>
    <aside class="detail" id="detail" aria-label="Selected subject"><div class="kicker">Overview</div><h2>Follow a connection.</h2><p>Choose a role in the chronology or any node in the map. The network reorganizes while the timeline stays put.</p>{site.demo && <p>All content is drawn from the existing example collection.</p>}</aside>
   </div><p class="sr" id="network-status" role="status" aria-live="polite"/>
-  <noscript><p>JavaScript is needed for the animated map. All subjects are available as ordinary pages:</p><ul>{nodes.map(node=><li><a href={node.url}>{node.title}</a></li>)}</ul></noscript>
+  <noscript><p>JavaScript is needed for the animated map. All subjects are available as ordinary pages:</p><ul>{nodes.map(node=><li>{node.url?<a href={node.url}>{node.title}</a>:<span>{node.title} — {node.desc} Article forthcoming.</span>}</li>)}</ul></noscript>
  </section>
  <CompetencyControls/><details class="subject-directory"><summary>Browse all subjects</summary>{browseGroups.filter(group=>group.nodes.length).map(group=><section class="subject-group"><h3 class="kicker">{group.title}</h3><div>{group.nodes.map(node=><button type="button" class="related-button" data-browse-id={node.id}>{node.name}<small>{node.title}</small></button>)}</div></section>)}</details>
  <DynamicResume pieces={pieces} edges={edges}/><footer class="footer">{site.demo?'Existing demonstration collection · Local preview':'Drew Neilson · The Unifying Theory of Drew'} · <a href="mailto:indeliblemind@gmail.com">Contact</a></footer>

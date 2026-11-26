@@ -6,6 +6,9 @@ kind: job
 summary: "The context and scope of your work."
 # Optional: defaults to true (hidden). Set false when ready to include locally.
 draft: true
+# Optional: defaults to true. Use false for a visible job without an article.
+# With draft: false and article: false, leave the Markdown body empty.
+# article: false
 # Optional: omit for real portfolio content. Use true only for design examples.
 # sample: true
 
