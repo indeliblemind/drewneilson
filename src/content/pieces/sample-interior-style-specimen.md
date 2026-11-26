@@ -1,4 +1,5 @@
 ---
+sample: true
 # A comprehensive fictional visual specimen, not a prescribed writing structure.
 # Delete or draft this file when interior styling is complete.
 title: "Interior Style Specimen: A Complete Page of Work, Questions, and Evidence"

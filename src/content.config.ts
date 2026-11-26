@@ -32,6 +32,7 @@ const pieces = defineCollection({
    supporting: z.string().optional(),
   })).default([]),
   draft: z.boolean().default(true),
+  sample: z.boolean().default(false),
   connections: z.array(z.object({
    to: z.string().min(1), relation: z.enum(['part-of', 'led-to', 'informed', 'related']),
    note: z.string().optional(),

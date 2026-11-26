@@ -1,4 +1,5 @@
 ---
+sample: true
 # Fictional sample content for testing; not Drew’s career history.
 title: "River Museum: Visitor Services"
 kind: job

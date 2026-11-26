@@ -1,4 +1,5 @@
 ---
+sample: true
 # Fictional sample content for testing; not Drew’s career history.
 title: "Open Practice: Independent Work"
 kind: job

@@ -36,6 +36,7 @@ This minimal record is a draft. Add `draft: false` to make it visible locally. M
 | competencies | IDs from `src/data/competencies.ts`; current synchronized map/résumé filters | No; default `[]` |
 | connections | Existing typed outgoing relationships (details below) | No; default `[]` |
 | accomplishments | Existing structured résumé evidence; nonempty lists on Jobs/Projects only | No; default `[]` |
+| sample | `true` for retained design examples; omit for your actual portfolio. Build-time selection only; no public control | No; default `false` |
 | draft | Publication control; true excludes page/node and visible connections | No; default `true` |
 | attribution | Existing collaborator/contribution credit, rendered on record page | No |
 

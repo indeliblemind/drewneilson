@@ -1,4 +1,5 @@
 ---
+import {site} from '../data/site';
 import type {CollectionEntry} from 'astro:content';
 import {chronology,assignLanes} from '../lib/chronology';
 import {timelineGeometry} from '../lib/timeline-layout';
@@ -15,7 +16,7 @@ const geometry=timelineGeometry(rows);
 const ticks=Array.from({length:(end-start)/12+1},(_,i)=>start/12+i);
 ---
 <section class="section" id="chronology" aria-labelledby="chronology-title">
- <div class="section-head"><h2 class="section-title" id="chronology-title">01 / Career chronology</h2><div class="note">Proportional durations · Overlaps preserved · Example dates retain their original precision.</div></div>
+ <div class="section-head"><h2 class="section-title" id="chronology-title">01 / Career chronology</h2><div class="note">Proportional durations · Overlaps preserved · {site.demo?'Example dates retain their original precision.':'Dates retain their original precision.'}</div></div>
  <div class="timeline-scroll" tabindex="0" role="region" aria-label="Scrollable career chronology">
   <div class="timeline" id="timeline" style={`height:${geometry.height}px;min-width:${Math.max(700,ticks.length*78)}px`}>
    <div class="timeline-guides" aria-hidden="true">{ticks.map(year=><span style={`left:${pct(year*12)}%`}/>)}</div>

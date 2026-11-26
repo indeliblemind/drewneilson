@@ -83,3 +83,23 @@ Core logic: `src/lib/resume-model.ts`; UI state: `src/scripts/dynamic-resume.ts`
 ## Richer optional frontmatter
 
 See [CONTENT-REFERENCE.md](CONTENT-REFERENCE.md) for all fields, defaults, and nested evidence/connection rules. Start with the commented Job, Project, or Idea template in `templates/`. Only `title`, `kind`, and `summary` are required; `draft` still defaults to true. New descriptors are stored without creating visible sections.
+
+
+## Examples and real portfolio content
+
+There is no visitor-facing switch. Selection happens before the site is built.
+
+| Command | Content shown |
+| --- | --- |
+| `npm run dev` or `npm run dev:examples` | Local design examples |
+| `npm run dev:portfolio` | Local real portfolio |
+| `npm run build` or `npm run build:portfolio` | Real portfolio output for hosting |
+| `npm run build:examples` | Example output for local design testing only |
+
+Stop the running preview before changing development commands. `CONTENT_SET=examples` or `CONTENT_SET=portfolio` can also be set in the build environment; an invalid value stops the build. A normal production build defaults to portfolio. Do not set `CONTENT_SET=examples` on the public host.
+
+All retained examples have `sample: true`. A real record omits `sample` (defaults to false), uses the existing Job/Project/Idea schema, and sets `draft: false` when ready. Drafts stay hidden in either set. Keep filenames unique across both sets. Connections only appear when both ends are visible in the selected set. Résumé evidence uses that same set; a supporting link to an excluded record falls back to the accomplishment's own page. Ordinary Markdown links are authored text: link real articles to other real articles.
+
+Examples, their article URLs, and draft records are absent from portfolio output. Portfolio pages omit development notices, specimen labels, and pending contact/education placeholders. Actual profile, résumé introduction, contacts, and education remain in `src/data/site.ts`. No records have been converted into career claims. Until real records are added, portfolio mode has no subjects or accomplishments; it never substitutes examples.
+
+The existing no-index setting remains for the review stage. This content switch does not publish, push to GitHub, or change domain settings.

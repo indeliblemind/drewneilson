@@ -1,4 +1,5 @@
 ---
+sample: true
 # Fictional sample content for testing; not Drew’s career history.
 title: "Common Workshop: Building a Repair Practice"
 kind: job

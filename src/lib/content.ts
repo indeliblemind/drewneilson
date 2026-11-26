@@ -1,3 +1,5 @@
+import {site} from '../data/site';
+import {selectContentSet} from './content-set';
 import { getCollection, type CollectionEntry } from 'astro:content';
 export const kinds = [{id:'job', label:'Jobs', singular:'Job'}, {id:'project', label:'Projects', singular:'Project'}, {id:'idea', label:'Ideas', singular:'Idea'}] as const;
 import {relations,type Edge} from './relations';
@@ -27,7 +29,7 @@ export async function getPortfolio() {
   if (seen.has(key)) throw new Error(`${piece.id}: duplicate ${link.relation} connection to ${link.to}. Record a connection once.`);
   seen.add(key); edges.push({source:piece.id,target:link.to,type:link.relation,label:link.note ?? '',directed:relation.directed});
  }
- const pieces = all.filter(p => !p.data.draft).sort((a,b) => a.data.title.localeCompare(b.data.title));
- const visible = new Set(pieces.map(p => p.id));
- return {pieces,edges:edges.filter(e => visible.has(e.source) && visible.has(e.target))};
+ const selected=selectContentSet(all,edges,site.contentSet);
+ selected.pieces.sort((a,b)=>a.data.title.localeCompare(b.data.title));
+ return selected;
 }

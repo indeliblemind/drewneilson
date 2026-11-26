@@ -1,4 +1,5 @@
 ---
+sample: true
 # Fictional sample content for testing; not Drew’s career history.
 title: Maintenance Is Part of the Experience
 kind: idea

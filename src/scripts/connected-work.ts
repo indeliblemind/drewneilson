@@ -4,7 +4,7 @@ interface Moving extends Subject {x:number;y:number;vx:number;vy:number;tx:numbe
 const payload=document.querySelector('#network-data');
 const svg=document.querySelector<SVGSVGElement>('#network');
 if(payload&&svg){
- const data=JSON.parse(payload.textContent!) as {nodes:Subject[];links:Edge[]};
+ const data=JSON.parse(payload.textContent!) as {nodes:Subject[];links:Edge[];overviewNote?:string};
  const nodes:Moving[]=data.nodes.map((n,i)=>{const a=i*2.39996,r=80+Math.sqrt(i/data.nodes.length)*145;return {...n,x:410+Math.cos(a)*r,y:255+Math.sin(a)*r*.7,vx:0,vy:0,tx:410,ty:260,anchorX:410,anchorY:260};});
  const byId=new Map(nodes.map(n=>[n.id,n]));
  const links=data.links;
@@ -67,7 +67,7 @@ if(payload&&svg){
  });
  function renderDetail(){
   const panel=document.querySelector('#detail')!;panel.replaceChildren();
-  if(!selected){panel.append(html('div','Overview','kicker'),html('h2','Follow a connection.'),html('p','Choose a role in the chronology or any node in the map. The network reorganizes around the selection while the timeline stays put.'),html('p','Turn on Only related to hide unrelated subjects, or continue exploring the faded nodes.'),html('p','This is the existing fictional and test collection, not the career content from the V2 reference.','meta'));return;}
+  if(!selected){panel.append(html('div','Overview','kicker'),html('h2','Follow a connection.'),html('p','Choose a role in the chronology or any node in the map. The network reorganizes around the selection while the timeline stays put.'),html('p','Turn on Only related to hide unrelated subjects, or continue exploring the faded nodes.'));if(data.overviewNote)panel.append(html('p',data.overviewNote,'meta'));return;}
   const n=byId.get(selected)!,neighbors=near();
   panel.append(html('div',`Selected ${n.type}`,'kicker'),html('h2',n.title),html('div',[n.role,n.chronology?.label,n.stage].filter(Boolean).join(' · '),'meta'),html('p',n.desc));
   if(n.attribution)panel.append(html('p',n.attribution,'meta'));

@@ -16,11 +16,11 @@ article.page-body .article-back{font-size:13px;font-weight:650;color:var(--job)}
 article.page-body .article-opening{margin-bottom:44px;padding-bottom:38px;border-bottom:1px solid var(--ink)}
 article.page-body .article-opening-content{margin-left:25%}
 article.page-body .article-opening .kicker{margin:24px 0 0;color:var(--project);font-size:11px;line-height:1.5;letter-spacing:.14em}
-article.page-body h1{max-width:16ch;font-size:clamp(45px,6.5vw,88px);line-height:1.02;text-transform:none;letter-spacing:-.025em;margin:18px 0 25px;overflow-wrap:anywhere}
+article.page-body h1{color:var(--job);max-width:16ch;font-size:clamp(45px,6.5vw,88px);line-height:1.02;text-transform:none;letter-spacing:-.025em;margin:18px 0 25px;overflow-wrap:anywhere}
 article.page-body .article-headline-highlights{display:flex;flex-direction:column;align-items:flex-start;gap:.09em;margin-top:.24em}
 article.page-body .article-headline-highlight{max-width:100%;background:var(--idea);color:var(--paper);padding:0 .13em .035em;overflow-wrap:anywhere;word-break:normal;min-width:0}
 article.page-body .article-role{margin:0 0 14px;font-size:15px;line-height:1.45;font-weight:650}
-article.page-body .lead{color:var(--job);max-width:52ch;font-size:clamp(21px,2.3vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.018em;margin:0 0 20px}
+article.page-body .lead{color:var(--idea);max-width:52ch;font-size:clamp(21px,2.3vw,24px);line-height:1.4;font-weight:500;letter-spacing:-.018em;margin:0 0 20px}
 article.page-body .article-attribution{font-size:13px;line-height:1.55;color:var(--article-muted);max-width:66ch;margin:0}
 article.page-body .article-prose{max-width:780px;margin-inline:auto;min-width:0}
 article.page-body .article-prose>:first-child{margin-top:0}
@@ -144,3 +144,20 @@ article.page-body .article-opening .kicker{color:color-mix(in srgb,var(--project
    teal identifies links/relations, ochre identifies quoted or editorial material. */
 article.page-body .node-connections h2{color:var(--ink)}
 article.page-body .article-prose aside strong{color:var(--article-ochre)}
+
+/* Editorial H2s from Markdown only; retain the previous display-size spacing.
+   Generated footnotes and structural headings keep their existing treatments. */
+article.page-body .article-prose{--article-h2-spacing-size:clamp(38px,4.5vw,50px)}
+article.page-body .article-prose h2:not(.footnotes h2){
+ font-family:var(--article-font);font-weight:700;font-stretch:normal;
+ font-size:26px;line-height:1.25;letter-spacing:normal;text-transform:none;color:var(--ink);
+ margin-top:calc(var(--article-h2-spacing-size) * 1.3);
+ margin-bottom:calc(var(--article-h2-spacing-size) * .45);
+}
+article.page-body .article-prose :is(h2,h3,h4,h5,h6)+h2:not(.footnotes h2){margin-top:calc(var(--article-h2-spacing-size) * .6)}
+@media(max-width:1000px){article.page-body .article-prose{--article-h2-spacing-size:44px}}
+@media(max-width:600px){
+ article.page-body .article-prose{--article-h2-spacing-size:36px}
+ article.page-body .article-prose h2:not(.footnotes h2){font-size:24px}
+}
+article.page-body .article-prose>h2:first-child{margin-top:0}

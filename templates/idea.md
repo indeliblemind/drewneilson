@@ -6,6 +6,8 @@ kind: idea
 summary: "The thought you want to explore."
 # Optional: defaults to true (hidden). Set false when ready to include locally.
 draft: true
+# Optional: omit for real portfolio content. Use true only for design examples.
+# sample: true
 
 # Optional: short map label; falls back to title.
 # label: "Short name"

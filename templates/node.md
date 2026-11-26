@@ -22,6 +22,8 @@ summary: "Describe this subject in one or two sentences."
 # A draft has no generated page, homepage listing, or map node.
 # Making it visible locally does not publish the website online.
 draft: true
+# Optional: omit for real portfolio content. Use true only for design examples.
+# sample: true
 
 # OPTIONAL: a shorter name for the map and directory. Otherwise the title is used.
 # Uncomment by removing the leading # and space.

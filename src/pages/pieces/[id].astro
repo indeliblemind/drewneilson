@@ -3,6 +3,8 @@ import {render,type CollectionEntry} from 'astro:content';
 import '../../styles/article.css';
 import Base from '../../layouts/ConnectedWork.astro';
 import ConnectedHeader from '../../components/ConnectedHeader.astro';
+import {site} from '../../data/site';
+import SpecimenLabels from '../../components/SpecimenLabels.astro';
 import {getPortfolio,kindLabel,edgeLabel,type Edge} from '../../lib/content';
 export async function getStaticPaths(){const {pieces,edges}=await getPortfolio();return pieces.map(piece=>({params:{id:piece.id},props:{piece,pieces,edges}}));}
 interface Props{piece:CollectionEntry<'pieces'>;pieces:CollectionEntry<'pieces'>[];edges:Edge[]}
@@ -11,7 +13,8 @@ const introduction=piece.data.introduction ?? piece.data.summary;
 const related=edges.filter(e=>e.source===piece.id||e.target===piece.id);
 ---
 <Base title={piece.data.title} description={piece.data.summary}>
- <ConnectedHeader/><p class="demo-banner"><strong>INTERACTION DEMONSTRATION</strong> Existing fictional and test content.</p>
+ <ConnectedHeader/>{site.demo && <p class="demo-banner"><strong>INTERACTION DEMONSTRATION</strong> Existing fictional and test content.</p>}
+ {site.demo && piece.id === 'sample-interior-style-specimen' && <SpecimenLabels/>}
  <article class="page-body">
   <header class="article-opening">
    <div class="article-opening-content">

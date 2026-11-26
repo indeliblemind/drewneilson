@@ -7,7 +7,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "dev:portfolio": "CONTENT_SET=portfolio astro dev",
+    "dev:examples": "CONTENT_SET=examples astro dev",
+    "build:portfolio": "CONTENT_SET=portfolio astro build",
+    "build:examples": "CONTENT_SET=examples astro build"
   },
   "dependencies": {
     "astro": "latest"

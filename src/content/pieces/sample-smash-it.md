@@ -1,4 +1,5 @@
 ---
+sample: true
 # Header styling specimen. Opening and body supplied in the design brief.
 title: "Smash*It"
 label: "Smash*It"

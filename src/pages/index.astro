@@ -1,4 +1,5 @@
 ---
+import {site} from '../data/site';
 import Layout from '../layouts/ConnectedWork.astro';
 import ConnectedHeader from '../components/ConnectedHeader.astro';
 import DynamicResume from '../components/DynamicResume.astro';
@@ -16,21 +17,21 @@ const browseGroups=(['job','project','idea'] as const).map(kind=>({
   return start(b.data.startDate).localeCompare(start(a.data.startDate))||a.data.title.localeCompare(b.data.title)||a.id.localeCompare(b.id);
  }).map(piece=>nodes.find(node=>node.id===piece.id)!),
 }));
-const payload={nodes,links:edges};
+const payload={nodes,links:edges,overviewNote:site.demo?'This is the existing fictional and test collection, not approved career content.':undefined};
 ---
-<Layout title="Connected work prototype">
+<Layout title="The Unifying Theory of Drew">
  <ConnectedHeader/>
  <section class="hero"><h1><span style="color:var(--idea)">Drew</span><br/><span style="color:var(--job)">Neilson</span></h1><p>Over twenty years of surprising connections in an unconventional career.</p></section>
  <p class="demo-banner"><strong>AN INTERACTIVE CAREER</strong> Explore twenty years of work by chronology, connection, or specialty.</p>
  <CareerChronology pieces={pieces}/>
  <section class="section" id="connections" aria-labelledby="connections-title"><span id="map"/><div class="section-head"><h2 class="section-title" id="connections-title">02 / Connections</h2><div class="controls" role="group" aria-label="Map controls">{['all','job','project','idea'].map(type=><button type="button" class:list={['chip',type==='all'&&'active']} data-category={type} aria-pressed={type==='all'?'true':'false'}>{type==='all'?'All':type[0].toUpperCase()+type.slice(1)+'s'}</button>)}<label class="toggle"><input id="only-related" type="checkbox"/> Only related</label><button class="chip" type="button" data-reset>Reset</button></div></div>
   <div class="map-layout"><div><div class="map-stage"><svg id="network" viewBox="0 0 820 520" role="group" aria-label="Interactive network of Jobs, Projects, and Ideas"><g id="edges"/><g id="nodes"/></svg><div class="map-hint">Select a timeline bar or map node · The map settles into a new arrangement</div></div><div class="legend"><span><i class="swatch" style="background:var(--job)"/>Job</span><span><i class="swatch" style="background:var(--project)"/>Project</span><span><i class="swatch" style="background:var(--idea)"/>Idea</span><span>Outlined = selected · Faded = unrelated</span></div></div>
-   <aside class="detail" id="detail" aria-label="Selected subject"><div class="kicker">Overview</div><h2>Follow a connection.</h2><p>Choose a role in the chronology or any node in the map. The network reorganizes while the timeline stays put.</p><p>All content is drawn from the existing example collection.</p></aside>
+   <aside class="detail" id="detail" aria-label="Selected subject"><div class="kicker">Overview</div><h2>Follow a connection.</h2><p>Choose a role in the chronology or any node in the map. The network reorganizes while the timeline stays put.</p>{site.demo && <p>All content is drawn from the existing example collection.</p>}</aside>
   </div><p class="sr" id="network-status" role="status" aria-live="polite"/>
   <noscript><p>JavaScript is needed for the animated map. All subjects are available as ordinary pages:</p><ul>{nodes.map(node=><li><a href={node.url}>{node.title}</a></li>)}</ul></noscript>
  </section>
  <CompetencyControls/><details class="subject-directory"><summary>Browse all subjects</summary>{browseGroups.filter(group=>group.nodes.length).map(group=><section class="subject-group"><h3 class="kicker">{group.title}</h3><div>{group.nodes.map(node=><button type="button" class="related-button" data-browse-id={node.id}>{node.name}<small>{node.title}</small></button>)}</div></section>)}</details>
- <DynamicResume pieces={pieces} edges={edges}/><footer class="footer">V2 interaction baseline · Existing demonstration collection · No career content imported · Local preview</footer>
+ <DynamicResume pieces={pieces} edges={edges}/><footer class="footer">{site.demo?'Existing demonstration collection · Local preview':'Drew Neilson · The Unifying Theory of Drew'}</footer>
  <script type="application/json" id="network-data" set:html={JSON.stringify(payload).replace(/</g,'\\u003c')}/>
  <script>import '../scripts/connected-work';</script>
 </Layout>

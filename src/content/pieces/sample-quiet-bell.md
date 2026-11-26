@@ -1,4 +1,5 @@
 ---
+sample: true
 # Fictional sample content for testing; not Drew’s career history.
 title: "Quiet Bell: A Trial We Stopped"
 kind: project
