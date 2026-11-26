@@ -1,6 +1,8 @@
 ---
 import '../styles/connected-work.css';
+import {site} from '../data/site';
 interface Props {title:string;description?:string}
+const notFound=Astro.url.pathname.startsWith('/404');
 const {title,description='Over twenty years of surprising connections in an unconventional career.'}=Astro.props;
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><meta name="description" content={description}/><title>{title} — Drew Neilson</title></head><body><a class="skip-link" href="#main">Skip to content</a><div class="wrap"><main id="main"><slot/></main></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>{(site.demo || notFound) && <meta name="robots" content="noindex,nofollow"/>}{!notFound && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>}<meta property="og:title" content={`${title} — Drew Neilson`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/>{!notFound && <meta property="og:url" content={new URL(Astro.url.pathname,Astro.site)}/>}<meta name="description" content={description}/><title>{title} — Drew Neilson</title></head><body><a class="skip-link" href="#main">Skip to content</a><div class="wrap"><main id="main"><slot/></main></div></body></html>

@@ -102,4 +102,11 @@ All retained examples have `sample: true`. A real record omits `sample` (default
 
 Examples, their article URLs, and draft records are absent from portfolio output. Portfolio pages omit development notices, specimen labels, and pending contact/education placeholders. Actual profile, résumé introduction, contacts, and education remain in `src/data/site.ts`. No records have been converted into career claims. Until real records are added, portfolio mode has no subjects or accomplishments; it never substitutes examples.
 
-The existing no-index setting remains for the review stage. This content switch does not publish, push to GitHub, or change domain settings.
+Example builds remain no-index; the launched portfolio pages are indexable. This content switch does not publish, push to GitHub, or change domain settings.
+
+
+## First public release — November 26, 2026
+
+Eight verified articles are published: one Job, five Projects, two Ideas. Other records remain drafts or samples. The exact approved About copy is in `src/content/about.md`. The limited curiosity cabinet uses only approved text entries; no stock or invented object photographs are used. Contact uses Drew's supplied email address. Employment dates are shown only at verified year precision (Banjo Billy's: 2008–2010).
+
+The release is a static Cloudflare Pages upload of `dist/`. Never upload the repository, `work/`, or `reference/` as site assets. Local manuscript provenance is retained in the ignored `reference/launch-2026-11-26/` folder. The public build excludes all sample and draft routes and all specimen annotation scripts/styles. `404.html` prevents unpublished article URLs from falling through to the homepage.

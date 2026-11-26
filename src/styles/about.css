@@ -1,0 +1,15 @@
+/* Approved prose beside a limited, text-only curiosity cabinet. */
+.about-page{padding:40px 0 72px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.about-back{color:var(--job);font-size:13px;font-weight:650;text-underline-offset:.18em}
+.about-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:start;margin-top:30px}
+.about-copy{font-size:18px;line-height:1.65;overflow-wrap:anywhere}
+.about-copy h1{font-size:clamp(44px,5.5vw,76px);line-height:1.02;text-transform:none;letter-spacing:-.025em;color:var(--job);margin:0 0 32px}
+.about-copy p{margin:0 0 1.2em}
+.curiosity-cabinet{margin-top:10px;border-top:1px solid var(--ink)}
+.curiosity-cabinet h2{font:700 12px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:16px 0}
+.cabinet-compartments{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cabinet-compartment{grid-column:span 2;min-height:150px;padding:20px 16px;display:flex;align-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.cabinet-compartment.cabinet-wide{grid-column:span 4}
+.cabinet-compartment p{font-size:16px;line-height:1.4;margin:0}
+@media(max-width:850px){.about-layout{grid-template-columns:1fr;gap:30px}.curiosity-cabinet{max-width:650px}.about-copy{max-width:68ch}.cabinet-compartment{min-height:125px}}
+@media(max-width:500px){.about-page{padding-top:28px}.about-copy{font-size:17px}.cabinet-compartment{grid-column:span 3!important;padding:16px 12px}.cabinet-compartment:last-child{grid-column:1/-1!important}}

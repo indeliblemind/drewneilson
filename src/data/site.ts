@@ -7,7 +7,7 @@ export const site = {
  profile:{name:'Drew Neilson',headline:'Experience design, creative work & operations.',summary:'I build experiences, run businesses, and explore how people respond to places, stories, and systems.'},
  resume:{
   introduction:'I build experiences, run businesses, and explore how people respond to places, stories, and systems.',
-  contact:[] as {label:string;url?:string}[],
+  contact:[{label:'indeliblemind@gmail.com',url:'mailto:indeliblemind@gmail.com'}] as {label:string;url?:string}[],
   education:[] as {qualification:string;institution:string;period?:string}[],
  },
  resumeOrder:['harbor-studio','city-museum'],

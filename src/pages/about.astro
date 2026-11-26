@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/ConnectedWork.astro';
+import ConnectedHeader from '../components/ConnectedHeader.astro';
+import {Content as AboutCopy} from '../content/about.md';
+import '../styles/article.css';
+import '../styles/about.css';
+const curiosities=[
+ {title:'Eagle Scout',wide:false},
+ {title:'Aquarius / INTP / 5w4 / Chaotic Good',wide:true},
+ {title:'A velvet portrait of John Wayne',wide:false},
+ {title:'Antique keys in a Waterford crystal bowl',wide:true},
+ {title:'Shark teeth in a jar',wide:false},
+ {title:'A handmade vampire-hunting puzzle kit',wide:true},
+ {title:'A Calvin & Hobbes collection',wide:true},
+];
+---
+<Layout title="A Few Things About Me" description="I've spent much of my career doing things nobody originally hired me to do.">
+ <ConnectedHeader/>
+ <article class="about-page">
+  <a class="about-back" href="/">Back to the collection</a>
+  <div class="about-layout">
+   <div class="about-copy"><AboutCopy/></div>
+   <aside class="curiosity-cabinet" aria-label="Curiosity cabinet">
+    <h2>A few other things</h2>
+    <div class="cabinet-compartments">{curiosities.map(item=><div class:list={['cabinet-compartment',item.wide&&'cabinet-wide']}><p>{item.title}</p></div>)}</div>
+   </aside>
+  </div>
+ </article>
+</Layout>

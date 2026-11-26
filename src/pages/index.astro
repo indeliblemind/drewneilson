@@ -31,7 +31,7 @@ const payload={nodes,links:edges,overviewNote:site.demo?'This is the existing fi
   <noscript><p>JavaScript is needed for the animated map. All subjects are available as ordinary pages:</p><ul>{nodes.map(node=><li><a href={node.url}>{node.title}</a></li>)}</ul></noscript>
  </section>
  <CompetencyControls/><details class="subject-directory"><summary>Browse all subjects</summary>{browseGroups.filter(group=>group.nodes.length).map(group=><section class="subject-group"><h3 class="kicker">{group.title}</h3><div>{group.nodes.map(node=><button type="button" class="related-button" data-browse-id={node.id}>{node.name}<small>{node.title}</small></button>)}</div></section>)}</details>
- <DynamicResume pieces={pieces} edges={edges}/><footer class="footer">{site.demo?'Existing demonstration collection · Local preview':'Drew Neilson · The Unifying Theory of Drew'}</footer>
+ <DynamicResume pieces={pieces} edges={edges}/><footer class="footer">{site.demo?'Existing demonstration collection · Local preview':'Drew Neilson · The Unifying Theory of Drew'} · <a href="mailto:indeliblemind@gmail.com">Contact</a></footer>
  <script type="application/json" id="network-data" set:html={JSON.stringify(payload).replace(/</g,'\\u003c')}/>
  <script>import '../scripts/connected-work';</script>
 </Layout>

@@ -7,3 +7,6 @@ dist/
 
 # Local scratch files and preview cache backups
 work/
+
+# Local manuscript provenance and recovery audit; never upload to the public repository.
+/reference/launch-2026-11-26/

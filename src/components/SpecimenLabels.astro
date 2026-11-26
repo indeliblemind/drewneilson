@@ -1,6 +1,6 @@
 <!-- Development annotations are included only on the interior style specimen. -->
 <p id="specimen-label-guide">Each example has a reference such as <strong>E001 · Link</strong>. Use that reference when requesting a change. Hover an example to see its boundary. Labels are annotations, not article content.</p>
-<style is:global>
+<style is:inline>
  #specimen-label-guide{font:12px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;border-block:1px dashed var(--line);padding:12px 0;margin:22px 0;color:var(--job)}
  [data-specimen-label]::before,.specimen-replaced-label{content:attr(data-specimen-label);font:500 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:0!important;text-transform:none!important;color:#466c70!important;background:var(--paper)!important;padding:1px 4px;border:1px dashed #a7b6b3;vertical-align:middle;white-space:normal;text-decoration:none;}
  :is(p,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,aside,figure,figcaption,pre,dl,dt,dd,details,summary)[data-specimen-label]::before{display:table;margin:5px 0;}
@@ -8,13 +8,13 @@
  [data-specimen-label]:hover{outline:1px dashed #a7b6b3;outline-offset:2px}
  @media print{[data-specimen-label]::before,.specimen-replaced-label,#specimen-label-guide{display:none!important}}
 </style>
-<script>
+<script is:inline>
  const guide=document.getElementById('specimen-label-guide');
  if(guide){
-  const names:Record<string,string>={a:'Link',p:'Paragraph',h1:'H1 · Headline',h2:'H2 · Heading',h3:'H3 · Heading',h4:'H4 · Heading',h5:'H5 · Heading',h6:'H6 · Heading',ul:'Unordered list',ol:'Ordered list',li:'List item',blockquote:'Quotation',aside:'Aside / connections',figure:'Figure',figcaption:'Caption',img:'Image',table:'Table',th:'Header cell',td:'Table cell',pre:'Code block',code:'Code',dl:'Definition list',dt:'Term',dd:'Definition',details:'Disclosure',summary:'Disclosure summary',strong:'Bold',em:'Italic',del:'Strikethrough',abbr:'Abbreviation',mark:'Highlight',kbd:'Key',sup:'Superscript',sub:'Subscript',time:'Date',hr:'Divider',input:'Checkbox'};
-  const root=guide.closest('main')!;
-  const special:Record<string,string>={'.kicker':'Type / subject label','.article-role':'Role','.lead':'Introductory summary','.article-attribution':'Attribution','.article-back':'Back link','.connection-relation':'Relationship label','.top .eyebrow':'Masthead title','.node-connections small':'Node type'};
-  const elements=[...root.querySelectorAll<HTMLElement>([...Object.keys(names),...Object.keys(special)].join(','))].filter(e=>!guide.contains(e)&&e!==guide&&!e.closest('astro-dev-toolbar'));
+  const names={a:'Link',p:'Paragraph',h1:'H1 · Headline',h2:'H2 · Heading',h3:'H3 · Heading',h4:'H4 · Heading',h5:'H5 · Heading',h6:'H6 · Heading',ul:'Unordered list',ol:'Ordered list',li:'List item',blockquote:'Quotation',aside:'Aside / connections',figure:'Figure',figcaption:'Caption',img:'Image',table:'Table',th:'Header cell',td:'Table cell',pre:'Code block',code:'Code',dl:'Definition list',dt:'Term',dd:'Definition',details:'Disclosure',summary:'Disclosure summary',strong:'Bold',em:'Italic',del:'Strikethrough',abbr:'Abbreviation',mark:'Highlight',kbd:'Key',sup:'Superscript',sub:'Subscript',time:'Date',hr:'Divider',input:'Checkbox'};
+  const root=guide.closest('main');
+  const special={'.kicker':'Type / subject label','.article-role':'Role','.lead':'Introductory summary','.article-attribution':'Attribution','.article-back':'Back link','.connection-relation':'Relationship label','.top .eyebrow':'Masthead title','.node-connections small':'Node type'};
+  const elements=[...root.querySelectorAll([...Object.keys(names),...Object.keys(special)].join(','))].filter(e=>!guide.contains(e)&&e!==guide&&!e.closest('astro-dev-toolbar'));
   elements.forEach((element,index)=>{
    const reference=`E${String(index+1).padStart(3,'0')}`;
    const description=Object.entries(special).find(([selector])=>element.matches(selector))?.[1] ?? names[element.localName];
