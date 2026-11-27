@@ -35,8 +35,9 @@ const pieces = defineCollection({
   article: z.boolean().default(true),
   draft: z.boolean().default(true),
   sample: z.boolean().default(false),
+  // Explicit semantic connections; legacy vocabulary remains valid for older content.
   connections: z.array(z.object({
-   to: z.string().min(1), relation: z.enum(['part-of', 'led-to', 'informed', 'related']),
+   to: z.string().min(1), relation: z.enum(['continuity', 'association', 'influence', 'part-of', 'led-to', 'informed', 'related']),
    note: z.string().optional(),
   })).default([]),
  }),

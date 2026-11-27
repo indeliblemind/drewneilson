@@ -11,7 +11,8 @@ role: "Tour operations"
 startDate: "2008"
 endDate: "2010"
 competencies: ["operations", "experience-design", "communication", "strategic-planning"]
-connections: [{"to":"preparing-improv","relation":"informed","note":"Modular tour design and preparation transferred to another tour."}]
+# Second-pass additions are provisional pending density and editorial review.
+connections: [{"to": "freelance", "relation": "continuity", "note": "Website development experience became the basis of freelance work following a layoff."}, {"to": "banjo-ticketing", "relation": "association"}, {"to": "preparing-improv", "relation": "influence", "note": "Development of live performance and guiding capabilities"}, {"to": "nightly", "relation": "continuity", "note": "Tour guiding and live performance experience"}, {"to": "pub-quiz-hosting", "relation": "continuity", "note": "Audience management and live performance"}, {"to": "booyah-2", "relation": "continuity", "note": "Employee training experience"}]
 ---
 
 I used to run a bus tour company in Denver. It was a terrific job. I researched local history, wrote tours, hired and trained guides, and managed the operation. I even got my C-Class license and occasionally drove the bus myself. I was so proud.

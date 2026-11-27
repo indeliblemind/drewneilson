@@ -11,4 +11,6 @@ article: false
 draft: false
 startDate: "2015-06"
 endDate: "2016-04"
+# Second-pass additions are provisional pending density and editorial review.
+connections: [{"to": "escapology", "relation": "continuity", "note": "Former employee facilitated recruitment; escape room operating experience transferred."}, {"to": "rooms-by-the-hour", "relation": "influence"}, {"to": "smashit", "relation": "continuity", "note": "Room scheduling and operational efficiency"}]
 ---

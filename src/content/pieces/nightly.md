@@ -11,5 +11,5 @@ article: false
 draft: false
 startDate: "2016-08"
 endDate: "2019-12"
-connections: [{"to": "preparing-improv", "relation": "informed", "note": "Ghost-tour audience adaptation provided the context for this idea."}]
+connections: [{"to": "preparing-improv", "relation": "association"}]
 ---

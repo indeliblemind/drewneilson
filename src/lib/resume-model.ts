@@ -19,13 +19,22 @@ export function matchingNodeIds(nodes:{id:string;competencies:string[];accomplis
  return new Set(nodes.filter(node=>!selected.length||relevanceScore([...node.competencies,...(node.accomplishments??[]).flatMap(a=>a.competencies)],selected)>0).map(n=>n.id));
 }
 
-// Inherit only through explicit Project -> Job membership, never arbitrary related
-// or informed connections. Shared tags then drive every homepage section.
+// Factual employment context only; other relationships never imply résumé ownership.
+export function associatedJobIds(projectId:string,edges:{source:string;target:string;type:string}[],jobs:ReadonlySet<string>){
+ return [...new Set(edges.flatMap(edge=>{
+  if(edge.type==='part-of'&&edge.source===projectId&&jobs.has(edge.target))return [edge.target];
+  if(edge.type==='association'){
+   if(edge.source===projectId&&jobs.has(edge.target))return [edge.target];
+   if(edge.target===projectId&&jobs.has(edge.source))return [edge.source];
+  }
+  return [];
+ }))];
+}
 export function competencyAssociations<T extends {id:string;kind:string;competencies:string[];accomplishments?:{competencies:string[]}[]}>(nodes:T[],edges:{source:string;target:string;type:string}[]){
+ const jobs=new Set(nodes.filter(node=>node.kind==='job').map(node=>node.id));
  return nodes.map(node=>({...node,competencies:[...new Set([
   ...node.competencies,
-  ...edges.filter(edge=>node.kind==='job'&&edge.type==='part-of'&&edge.target===node.id)
-   .flatMap(edge=>nodes.filter(child=>child.id===edge.source&&child.kind==='project'))
+  ...nodes.filter(child=>node.kind==='job'&&child.kind==='project'&&associatedJobIds(child.id,edges,jobs).includes(node.id))
    .flatMap(child=>[...child.competencies,...(child.accomplishments??[]).flatMap(item=>item.competencies)]),
  ])]}));
 }

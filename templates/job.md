@@ -41,10 +41,11 @@ connections: []
 # Replace the line above with (do not keep two connections fields):
 # connections:
 #   - to: existing-record-id
-#     relation: informed
+#     relation: influence
 #     note: "Why this connection matters."
-# part-of: this is part of target; led-to: this led to target;
-# informed: this informed target; related: neutral association.
+# continuity: transfer of experience, capabilities, or professional relationships.
+# association: direct employment context for a Project or Idea.
+# influence: a specific experience informing subsequent work or thinking.
 # note is optional; reverse wording is automatic. Draft links remain hidden.
 
 # Optional Job details. employer falls back to title in the résumé.

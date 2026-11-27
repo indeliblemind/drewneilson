@@ -11,4 +11,5 @@ article: false
 draft: false
 startDate: "2018-04"
 endDate: "2019-08"
+connections: [{"to": "smashit", "relation": "continuity", "note": "Escape room operating experience transferred into rage room operations."}, {"to": "rooms-by-the-hour", "relation": "influence"}]
 ---

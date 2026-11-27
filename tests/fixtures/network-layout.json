@@ -1,0 +1,376 @@
+{
+  "nodes": [
+    {
+      "bottom": 37.73942153352931,
+      "id": "node-00",
+      "kind": "project",
+      "left": -67.98652985366789,
+      "right": 67.98653529109822,
+      "top": -27,
+      "x": 537.5,
+      "y": 425.1
+    },
+    {
+      "bottom": 37.739419494492985,
+      "id": "node-01",
+      "kind": "project",
+      "left": -51.80682642199679,
+      "right": 51.806828923214766,
+      "top": -27,
+      "x": 536.3,
+      "y": 47.6
+    },
+    {
+      "bottom": 45.73942983920432,
+      "id": "node-02",
+      "kind": "job",
+      "left": -64.49805122494428,
+      "right": 64.49805122494428,
+      "top": -35,
+      "x": 410,
+      "y": 105
+    },
+    {
+      "bottom": 45.73942093541203,
+      "id": "node-03",
+      "kind": "job",
+      "left": -72.63785772854607,
+      "right": 72.63782434272343,
+      "top": -35,
+      "x": 555.8,
+      "y": 120.5
+    },
+    {
+      "bottom": 37.73942440177392,
+      "id": "node-04",
+      "kind": "project",
+      "left": -45.75012968271503,
+      "right": 45.750120846890695,
+      "top": -27,
+      "x": 292.5,
+      "y": 63
+    },
+    {
+      "bottom": 45.73943129371693,
+      "id": "node-05",
+      "kind": "job",
+      "left": -60.38174855799355,
+      "right": 60.38176753462551,
+      "top": -35,
+      "x": 577.2,
+      "y": 197.3
+    },
+    {
+      "bottom": 45.73941354050669,
+      "id": "node-06",
+      "kind": "job",
+      "left": -38.47357251139693,
+      "right": 38.47358789932491,
+      "top": -35,
+      "x": 609.9,
+      "y": 273.9
+    },
+    {
+      "bottom": 37.73943178308568,
+      "id": "node-07",
+      "kind": "project",
+      "left": -42.66829048275679,
+      "right": 42.66826294217185,
+      "top": -27,
+      "x": 341.8,
+      "y": 205.7
+    },
+    {
+      "bottom": 45.73938515712001,
+      "id": "node-08",
+      "kind": "job",
+      "left": -39.05854872807629,
+      "right": 39.05851697348271,
+      "top": -35,
+      "x": 624.8,
+      "y": 353.2
+    },
+    {
+      "bottom": 45.73940935368529,
+      "id": "node-09",
+      "kind": "job",
+      "left": -63.09268317615539,
+      "right": 63.092659251461555,
+      "top": -35,
+      "x": 525.5,
+      "y": 350.2
+    },
+    {
+      "bottom": 59.73941789045102,
+      "id": "node-10",
+      "kind": "job",
+      "left": -61.994042696878466,
+      "right": 61.99405585546003,
+      "top": -35,
+      "x": 392.6,
+      "y": 422.9
+    },
+    {
+      "bottom": 37.739415334858734,
+      "id": "node-11",
+      "kind": "project",
+      "left": -44.5017120837103,
+      "right": 44.50171220605253,
+      "top": -27,
+      "x": 153.8,
+      "y": 249.2
+    },
+    {
+      "bottom": 45.739419195434266,
+      "id": "node-12",
+      "kind": "job",
+      "left": -46.59193558384948,
+      "right": 46.59194526247569,
+      "top": -35,
+      "x": 265.9,
+      "y": 403.8
+    },
+    {
+      "bottom": 34.73943463773662,
+      "id": "node-13",
+      "kind": "idea",
+      "left": -64.41959413388258,
+      "right": 64.41959019174556,
+      "top": -24,
+      "x": 397,
+      "y": 347.7
+    },
+    {
+      "bottom": 45.73942215883386,
+      "id": "node-14",
+      "kind": "job",
+      "left": -54.64612634739521,
+      "right": 54.64612031184754,
+      "top": -35,
+      "x": 236.7,
+      "y": 326.5
+    },
+    {
+      "bottom": 34.739421479155055,
+      "id": "node-15",
+      "kind": "idea",
+      "left": -59.383025157903035,
+      "right": 59.38310796996791,
+      "top": -24,
+      "x": 694.4,
+      "y": 177.5
+    },
+    {
+      "bottom": 48.7394232191328,
+      "id": "node-16",
+      "kind": "idea",
+      "left": -66.324330543569,
+      "right": 66.32433315353566,
+      "top": -24,
+      "x": 171.9,
+      "y": 85.2
+    },
+    {
+      "bottom": 45.73942194133664,
+      "id": "node-17",
+      "kind": "job",
+      "left": -40.927615295274194,
+      "right": 40.9276185577325,
+      "top": -35,
+      "x": 240.5,
+      "y": 246.6
+    },
+    {
+      "bottom": 45.739411093662994,
+      "id": "node-18",
+      "kind": "job",
+      "left": -35,
+      "right": 35,
+      "top": -35,
+      "x": 212.1,
+      "y": 169.4
+    },
+    {
+      "bottom": 45.73941484548996,
+      "id": "node-19",
+      "kind": "job",
+      "left": -40.685068571434726,
+      "right": 40.68505949092605,
+      "top": -35,
+      "x": 292.4,
+      "y": 138.3
+    }
+  ],
+  "edges": [
+    {
+      "source": "node-19",
+      "target": "node-08",
+      "type": "continuity"
+    },
+    {
+      "source": "node-19",
+      "target": "node-01",
+      "type": "association"
+    },
+    {
+      "source": "node-19",
+      "target": "node-13",
+      "type": "influence"
+    },
+    {
+      "source": "node-19",
+      "target": "node-12",
+      "type": "continuity"
+    },
+    {
+      "source": "node-19",
+      "target": "node-14",
+      "type": "continuity"
+    },
+    {
+      "source": "node-19",
+      "target": "node-03",
+      "type": "continuity"
+    },
+    {
+      "source": "node-01",
+      "target": "node-08",
+      "type": "influence"
+    },
+    {
+      "source": "node-01",
+      "target": "node-05",
+      "type": "influence"
+    },
+    {
+      "source": "node-01",
+      "target": "node-18",
+      "type": "influence"
+    },
+    {
+      "source": "node-02",
+      "target": "node-03",
+      "type": "continuity"
+    },
+    {
+      "source": "node-02",
+      "target": "node-04",
+      "type": "association"
+    },
+    {
+      "source": "node-02",
+      "target": "node-19",
+      "type": "continuity"
+    },
+    {
+      "source": "node-02",
+      "target": "node-01",
+      "type": "influence"
+    },
+    {
+      "source": "node-03",
+      "target": "node-06",
+      "type": "continuity"
+    },
+    {
+      "source": "node-05",
+      "target": "node-06",
+      "type": "continuity"
+    },
+    {
+      "source": "node-05",
+      "target": "node-15",
+      "type": "influence"
+    },
+    {
+      "source": "node-05",
+      "target": "node-18",
+      "type": "continuity"
+    },
+    {
+      "source": "node-06",
+      "target": "node-18",
+      "type": "continuity"
+    },
+    {
+      "source": "node-06",
+      "target": "node-15",
+      "type": "influence"
+    },
+    {
+      "source": "node-07",
+      "target": "node-16",
+      "type": "influence"
+    },
+    {
+      "source": "node-07",
+      "target": "node-11",
+      "type": "related"
+    },
+    {
+      "source": "node-08",
+      "target": "node-17",
+      "type": "continuity"
+    },
+    {
+      "source": "node-08",
+      "target": "node-03",
+      "type": "continuity"
+    },
+    {
+      "source": "node-08",
+      "target": "node-05",
+      "type": "continuity"
+    },
+    {
+      "source": "node-09",
+      "target": "node-15",
+      "type": "influence"
+    },
+    {
+      "source": "node-10",
+      "target": "node-00",
+      "type": "association"
+    },
+    {
+      "source": "node-12",
+      "target": "node-13",
+      "type": "association"
+    },
+    {
+      "source": "node-16",
+      "target": "node-11",
+      "type": "related"
+    },
+    {
+      "source": "node-17",
+      "target": "node-03",
+      "type": "continuity"
+    },
+    {
+      "source": "node-18",
+      "target": "node-09",
+      "type": "continuity"
+    },
+    {
+      "source": "node-18",
+      "target": "node-07",
+      "type": "association"
+    },
+    {
+      "source": "node-18",
+      "target": "node-11",
+      "type": "association"
+    },
+    {
+      "source": "node-18",
+      "target": "node-15",
+      "type": "influence"
+    },
+    {
+      "source": "node-18",
+      "target": "node-16",
+      "type": "influence"
+    }
+  ]
+}

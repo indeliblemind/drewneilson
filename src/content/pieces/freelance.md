@@ -12,7 +12,5 @@ status: "Forthcoming"
 article: false
 draft: false
 # Established career relationship in the recovered manifest, not a skills inference.
-connections:
-  - to: sibyl
-    relation: led-to
+connections: [{"to": "sibyl", "relation": "continuity", "note": "Freelance client relationship developed into employment."}, {"to": "booyah-2", "relation": "continuity", "note": "Acquired development capabilities supported a return to Booyah in a different professional capacity."}, {"to": "epic", "relation": "continuity", "note": "Programming experience transferred into interactive physical puzzle development."}]
 ---

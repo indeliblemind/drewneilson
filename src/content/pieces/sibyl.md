@@ -12,4 +12,6 @@ workArrangement: "remote"
 status: "Forthcoming"
 article: false
 draft: false
+# Second-pass additions are provisional pending density and editorial review.
+connections: [{"to": "booyah-2", "relation": "continuity", "note": "Technical work within creative teams"}]
 ---

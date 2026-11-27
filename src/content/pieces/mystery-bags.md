@@ -6,8 +6,8 @@ summary: "One thing you think about a lot when you run a rage room is waste. You
 introduction: ""
 draft: false
 competencies: ["operations", "experience-design", "strategic-planning"]
-connections: [{"to": "smashit", "relation": "part-of"}]
 accomplishments: [{"id": "published-work", "text": "One month, sales of Mystery Bags alone covered the rent.", "competencies": ["operations", "experience-design", "strategic-planning"], "default": true}]
+connections: []
 ---
 
 One thing you think about a lot when you run a rage room is waste. You're buying waste to make it… smaller waste. But the worst is when you have waste and no one is paying you for it.

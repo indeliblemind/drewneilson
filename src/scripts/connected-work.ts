@@ -1,12 +1,13 @@
+import {overviewLayout,type Position} from '../lib/network-layout';
 import {competencies} from '../data/competencies';
-import {relations,type Edge} from '../lib/relations';
+import {relations,connectionStyle,type Edge} from '../lib/relations';
 interface Subject {id:string;name:string;title:string;type:'job'|'project'|'idea';desc:string;role:string;stage:string;attribution:string;url:string;chronology:null|{start:number;end:number;label:string;precision:string}}
 interface Moving extends Subject {x:number;y:number;vx:number;vy:number;tx:number;ty:number;anchorX:number;anchorY:number}
 const payload=document.querySelector('#network-data');
 const svg=document.querySelector<SVGSVGElement>('#network');
 if(payload&&svg){
  const data=JSON.parse(payload.textContent!) as {nodes:Subject[];links:Edge[];overviewNote?:string};
- const nodes:Moving[]=data.nodes.map((n,i)=>{const a=i*2.39996,r=80+Math.sqrt(i/data.nodes.length)*145;return {...n,x:410+Math.cos(a)*r,y:255+Math.sin(a)*r*.7,vx:0,vy:0,tx:410,ty:260,anchorX:410,anchorY:260};});
+ const nodes:Moving[]=data.nodes.map((n,i)=>{const a=i*2.39996,r=80+Math.sqrt(i/data.nodes.length)*145;return {...n,x:410+Math.cos(a)*r,y:255+Math.sin(a)*r*.7,vx:0,vy:0,tx:410,ty:260,anchorX:410+Math.cos(a)*r,anchorY:255+Math.sin(a)*r*.7};});
  const byId=new Map(nodes.map(n=>[n.id,n]));
  const links=data.links;
  const adjacent=(id:string)=>new Set(links.flatMap(l=>l.source===id?[l.target]:l.target===id?[l.source]:[]));
@@ -19,8 +20,8 @@ if(payload&&svg){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const near=()=>selected?adjacent(selected):new Set<string>();
  const visible=(n:Moving)=>n.id===selected||(category==='all'||category===n.type)&&(!onlyRelated||!selected||near().has(n.id));
- const edgeGroup=document.querySelector('#edges')!,nodeGroup=document.querySelector('#nodes')!;
- const edgeShapes=links.map(link=>{const e=shape('line',{class:'edge'});edgeGroup.append(e);return {link,e};});
+ const edgeGroup=document.querySelector<SVGGElement>('#edges')!,nodeGroup=document.querySelector<SVGGElement>('#nodes')!;
+ const edgeShapes=links.map(link=>{const e=shape('line',{class:`edge edge-${connectionStyle(link.type)}`,'data-source':link.source,'data-target':link.target});edgeGroup.append(e);return {link,e};});
  const shapes=nodes.map(n=>{
   const g=shape('g',{class:'node',tabindex:0,role:'button','aria-label':`${n.type}: ${n.name}`,'aria-pressed':'false','data-node-id':n.id});
   const r=n.type==='job'?20:n.type==='project'?12:9;
@@ -33,15 +34,30 @@ if(payload&&svg){
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(n.id);}});
   nodeGroup.append(g);return {n,g};
  });
- // Topology-based initial targets: Jobs anchor their direct work; shared Ideas
- // sit between connected work. Isolated subjects remain independent.
- const jobs=nodes.filter(n=>n.type==='job');
- for(const [i,n]of jobs.entries()){const a=-Math.PI/2+i/Math.max(jobs.length,1)*Math.PI*2;n.anchorX=410+Math.cos(a)*200;n.anchorY=250+Math.sin(a)*145;}
- const assigned=new Set(jobs.map(n=>n.id));
- for(const job of jobs){const children=nodes.filter(n=>!assigned.has(n.id)&&adjacent(job.id).has(n.id));children.forEach((n,i)=>{const a=i/Math.max(1,children.length)*Math.PI*2;n.anchorX=job.anchorX+Math.cos(a)*105;n.anchorY=job.anchorY+Math.sin(a)*85;assigned.add(n.id);});}
- for(let pass=0;pass<3;pass++)for(const n of nodes.filter(n=>!assigned.has(n.id))){const neighbors=[...adjacent(n.id)].map(id=>byId.get(id)!).filter(m=>assigned.has(m.id));if(neighbors.length){n.anchorX=neighbors.reduce((v,m)=>v+m.anchorX,0)/neighbors.length+35;n.anchorY=neighbors.reduce((v,m)=>v+m.anchorY,0)/neighbors.length+55;assigned.add(n.id);}}
- const isolated=nodes.filter(n=>!assigned.has(n.id));isolated.forEach((n,i)=>{n.anchorX=110+i*125;n.anchorY=420;});
- for(const n of nodes){n.anchorX=Math.max(90,Math.min(725,n.anchorX));n.anchorY=Math.max(65,Math.min(415,n.anchorY));}
+ // The overview uses measured labels and explicit relationship priorities.
+ // Selection continues to use the existing selected/neighbor/outer-ring layout.
+ const layoutNodes=shapes.map(({n,g})=>{
+  const text=g.querySelector('text')!.getBBox(),radius=n.type==='job'?29:n.type==='project'?21:18;
+  return {id:n.id,kind:n.type,left:Math.min(-radius,text.x)-6,right:Math.max(radius,text.x+text.width)+6,top:-radius-6,bottom:Math.max(radius,text.y+text.height)+6};
+ });
+ const overviewBounds=new Map(layoutNodes.map(n=>[n.id,n]));
+ const layoutEdges=links.map(link=>({...link,type:connectionStyle(link.type)}));
+ // Solve away from the UI thread. The map keeps its existing spring animation
+ // when the deterministic overview is ready; selection and filters stay usable.
+ svg.setAttribute('aria-busy','true');svg.dataset.layout='pending';
+ nodeGroup.style.visibility='hidden';edgeGroup.style.visibility='hidden';
+ const applyOverview=(positions:Position[])=>{
+  for(const point of positions){const n=byId.get(point.id)!;n.anchorX=point.x;n.anchorY=point.y;}
+  nodeGroup.style.visibility='';edgeGroup.style.visibility='';
+  svg!.setAttribute('aria-busy','false');svg!.dataset.layout='ready';
+  if(!selected)reflow();
+ };
+ try{
+  const worker=new Worker(new URL('./network-layout.worker.ts',import.meta.url),{type:'module'});
+  worker.onmessage=(event:MessageEvent<Position[]>)=>{worker.terminate();applyOverview(event.data);};
+  worker.onerror=()=>{worker.terminate();applyOverview(overviewLayout(layoutNodes,layoutEdges));};
+  worker.postMessage({nodes:layoutNodes,edges:layoutEdges});
+ }catch{applyOverview(overviewLayout(layoutNodes,layoutEdges));}
  function updateUI(){
   const neighbors=near(),relatedJobs=new Set<string>();
   if(selected)for(const id of neighbors){const n=byId.get(id)!;if(n.type==='job')relatedJobs.add(id);if(n.type==='project')for(const other of adjacent(id))if(byId.get(other)?.type==='job')relatedJobs.add(other);}
@@ -77,12 +93,13 @@ if(payload&&svg){
   if(n.attribution)panel.append(html('p',n.attribution,'meta'));
   if(n.url){const page=html('a','Read the full page ↗','read-page');page.href=n.url;panel.append(page);}else panel.append(html('p','Article forthcoming','meta'));
   panel.append(html('h3',`Direct connections · ${neighbors.size}`));
-  for(const id of neighbors){const other=byId.get(id)!;const ties=links.filter(l=>(l.source===n.id&&l.target===id)||(l.target===n.id&&l.source===id));const b=html('button','','related-button');b.type='button';b.append(html('strong',other.name));for(const tie of ties){const label=tie.source===n.id?relations[tie.type].forward:relations[tie.type].reverse;b.append(html('small',`${label}${tie.label?' · '+tie.label:''}`));}b.addEventListener('click',()=>{choose(id,false);shapes.find(s=>s.n.id===id)?.g.focus();});panel.append(b);}
+  for(const id of neighbors){const other=byId.get(id)!;const ties=links.filter(l=>(l.source===n.id&&l.target===id)||(l.target===n.id&&l.source===id));const b=html('button','','related-button');b.type='button';b.append(html('strong',other.name));for(const tie of ties){const label=tie.source===n.id?relations[tie.type].forward:relations[tie.type].reverse;b.append(html('small',label));}b.addEventListener('click',()=>{choose(id,false);shapes.find(s=>s.n.id===id)?.g.focus();});panel.append(b);}
   if(!neighbors.size)panel.append(html('p','This subject stands independently. No connection is required.','meta'));
   const clear=html('button','Clear selection','chip clear-selection');clear.type='button';clear.addEventListener('click',()=>choose(null));panel.append(clear);
  }
  function targets(){
   const vis=nodes.filter(visible),neighbors=near();
+  if(!selected){for(const n of vis){n.tx=n.anchorX;n.ty=n.anchorY;}return;}
   // Preserve the reference's selected/neighbor/outer-ring reorganization.
   for(const [i,n]of vis.entries()){
    if(!selected){n.tx=n.anchorX;n.ty=n.anchorY;continue;}
@@ -109,13 +126,13 @@ if(payload&&svg){
  function frame(){
   const vis=nodes.filter(visible);let energy=0;
   for(const n of vis){let fx=(n.tx-n.x)*.024,fy=(n.ty-n.y)*.024;
-   for(const m of vis){if(m===n)continue;const dx=n.x-m.x,dy=n.y-m.y,dist=Math.hypot(dx,dy)||1;let min=n.type==='job'||m.type==='job'?82:61;
+   if(selected)for(const m of vis){if(m===n)continue;const dx=n.x-m.x,dy=n.y-m.y,dist=Math.hypot(dx,dy)||1;let min=n.type==='job'||m.type==='job'?82:61;
     if(Math.abs(dy)<38)min=Math.max(min,Math.min(150,(Math.min(n.name.length,22)+Math.min(m.name.length,22))*2.7));
     if(dist<min){const f=(min-dist)*.009;fx+=dx/dist*f;fy+=dy/dist*f;}
    }
-   n.vx=(n.vx+fx)*.78;n.vy=(n.vy+fy)*.78;n.x=Math.max(60,Math.min(760,n.x+n.vx));n.y=Math.max(40,Math.min(440,n.y+n.vy));energy+=Math.abs(n.vx)+Math.abs(n.vy);
+   n.vx=(n.vx+fx)*.78;n.vy=(n.vy+fy)*.78;const bounds=overviewBounds.get(n.id)!;n.x=selected?Math.max(60,Math.min(760,n.x+n.vx)):Math.max(14-bounds.left,Math.min(806-bounds.right,n.x+n.vx));n.y=selected?Math.max(40,Math.min(440,n.y+n.vy)):Math.max(12-bounds.top,Math.min(478-bounds.bottom,n.y+n.vy));energy+=Math.abs(n.vx)+Math.abs(n.vy);
   }
-  draw();if(energy>.13&&frameCount<260){frameCount++;handle=requestAnimationFrame(frame);}else{active=false;frameCount=0;svg!.dataset.animating='false';}
+  draw();if(energy>.13&&frameCount<260){frameCount++;handle=requestAnimationFrame(frame);}else{active=false;frameCount=0;if(!selected){for(const n of vis){n.x=n.tx;n.y=n.ty;n.vx=n.vy=0;}draw();}svg!.dataset.animating='false';}
  }
  function reflow(){
   targets();updateUI();

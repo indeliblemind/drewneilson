@@ -6,8 +6,8 @@ summary: "I wanted to sleep in on Sundays, but I had bills to pay and the liquor
 introduction: ""
 draft: false
 competencies: ["operations", "process-improvement", "strategic-planning"]
-connections: [{"to": "liquor-store", "relation": "part-of"}]
 accomplishments: [{"id": "published-work", "text": "The store was making roughly the same money, and the owners were spending considerably less time there.", "competencies": ["operations", "process-improvement", "strategic-planning"], "default": true}]
+connections: []
 ---
 
 I wanted to sleep in on Sundays, but I had bills to pay and the liquor store opened at 8:00 am. The crowd that comes into a liquor store at open is a particular type of crowd; reliable in an unsettling way. So I’d wake up to a rush of people and then sit for nearly three hours before the rest of the world awoke and started thinking about booze.

@@ -11,4 +11,5 @@ article: false
 draft: false
 startDate: "2026-06"
 workArrangement: "hybrid"
+connections: [{"to": "rooms-by-the-hour", "relation": "influence"}]
 ---

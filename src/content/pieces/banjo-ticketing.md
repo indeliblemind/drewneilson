@@ -7,8 +7,9 @@ summary: "In 2008, I was running the Denver operation of Banjo Billy's, a histor
 introduction: ""
 draft: false
 competencies: ["operations", "process-improvement", "communication"]
-connections: [{"to":"banjo-job","relation":"part-of"}]
 accomplishments: [{"id": "published-work", "text": "Customers could choose a tour and date, see how many seats were available, and pay online.", "competencies": ["operations", "process-improvement", "communication"], "default": true}]
+# Second-pass additions are provisional pending density and editorial review.
+connections: [{"to": "freelance", "relation": "influence"}, {"to": "epic", "relation": "influence", "note": "Development of the operational reservation list"}, {"to": "smashit", "relation": "influence", "note": "Reservation software vendor evaluation and build-versus-buy judgment"}]
 ---
 
 In 2008, I was running the Denver operation of Banjo Billy's, a historical tour company that operated out of converted school buses. My boss, John Georgis, took reservations over the phone and wrote the names in a yellow steno pad.

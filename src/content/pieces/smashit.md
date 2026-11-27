@@ -11,5 +11,5 @@ article: false
 draft: false
 startDate: "2019-03"
 endDate: "2025-07"
-connections: [{"to": "satisfaction", "relation": "informed", "note": "Customer participation at Smash*It provided the context for this idea."}]
+connections: [{"to": "igb", "relation": "continuity", "note": "Experience operating room-based entertainment businesses transferred directly."}, {"to": "failure-watch", "relation": "association"}, {"to": "mystery-bags", "relation": "association"}, {"to": "rooms-by-the-hour", "relation": "influence"}, {"to": "satisfaction", "relation": "influence", "note": "Customer participation at Smash*It provided the context for this idea."}]
 ---

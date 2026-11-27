@@ -101,17 +101,18 @@ connections: []
 #
 # connections:
 #   - to: another-project
-#     relation: related
-#     note: "Why these subjects are worth exploring together."
+#     relation: association
+#     note: "The factual employment context for this project."
 #   - to: an-idea
-#     relation: led-to
+#     relation: influence
 #     note: "What this work helped me discover."
 #
 # RELATIONSHIP VOCABULARY — read each from THIS file toward the target:
-# part-of  = this subject is part of the target; the target says "Includes".
-# led-to   = this subject led to the target; the target says "Emerged from".
-# informed = this subject informed the target; the target says "Informed by".
-# related  = a neutral association, shown as "Related to" from either end.
+# continuity = transfer of experience, capabilities, or professional relationships.
+# association = factual employment context connecting a Job to a Project or Idea.
+# influence = a specific experience informing subsequent work or thinking.
+# Source and target retain direction; map lines have no arrowheads.
+# Legacy part-of, led-to, informed, and related remain compatible with old content.
 #
 # Record each connection once. Reverse wording is generated automatically.
 # note is optional. Only claim influence or causation when the account supports it.

@@ -1,7 +1,7 @@
 import {pieceUrl} from './piece-url';
 import type {CollectionEntry} from 'astro:content';
 import type {Edge} from './relations';
-import type {Evidence,EvidenceContext} from './resume-model';
+import {associatedJobIds,type Evidence,type EvidenceContext} from './resume-model';
 import {chronology} from './chronology';
 export function resumeData(pieces:CollectionEntry<'pieces'>[],edges:Edge[]){
  const jobs=pieces.filter(p=>p.data.kind==='job').sort((a,b)=>{
@@ -14,7 +14,7 @@ export function resumeData(pieces:CollectionEntry<'pieces'>[],edges:Edge[]){
  const evidence:Evidence[]=[];
  for(const piece of pieces){
   if(piece.data.kind==='idea')continue;
-  const ids=piece.data.kind==='job'?[piece.id]:edges.filter(e=>e.type==='part-of'&&e.source===piece.id&&contexts.has(e.target)).map(e=>e.target);
+  const ids=piece.data.kind==='job'?[piece.id]:associatedJobIds(piece.id,edges,new Set(contexts.keys()));
   const linked=[...new Set(ids)].map(id=>contexts.get(id)!).sort((a,b)=>ranks.get(a.id)!-ranks.get(b.id)!);
   for(const item of piece.data.accomplishments??[]){
    const support=item.supporting&&visible.has(item.supporting)?item.supporting:piece.id;

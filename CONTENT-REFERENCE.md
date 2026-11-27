@@ -77,7 +77,16 @@ All new descriptors are stored metadata, ready for future use; they add no map c
 
 ## Relationships
 
-Each `connections` entry requires `to` (existing filename ID without `.md`) and `relation`: `part-of`, `led-to`, `informed`, or `related`. Optional `note` explains the relationship. Read direction from this record to the target; reverse wording is automatic. Record a connection once. Self-links, unknown targets, and duplicate links fail validation. Links involving drafts stay hidden.
+Each `connections` entry requires `to` (existing filename ID) and `relation`: `continuity`, `association`, or `influence`. The source is the Markdown file's ID. Optional `note` records the editorial rationale. Source and target retain semantic direction; map lines have no arrowheads. Record every connection explicitly, once. Strengths and chronology never create connections. Self-links, unknown targets, and duplicate links fail validation. Links involving drafts stay hidden. Legacy `part-of`, `led-to`, `informed`, and `related` remain compatible with existing examples and pending editorial review. Job–Project associations preserve résumé attribution and inherited project competencies; continuity and influence do not confer competencies.
+
+```yaml
+connections:
+  - to: sibyl
+    relation: continuity
+    note: "Freelance client relationship developed into employment."
+```
+
+Pending editorial review: Quick Smash–Mystery Bags and Satisfaction–Mystery Bags retain their prior `related` data and use the light solid treatment. Banjo Billy’s → Preparing for Improv and Smash*It → Satisfaction retain their established influence connections. DailyNumbers–5 O’Clock Somewhere was removed.
 
 ## Résumé evidence
 
@@ -92,3 +101,7 @@ Added 15 optional text fields: subtitle, headline, employer, location, workArran
 ## Jobs before their articles
 
 Use `draft: false` and `article: false` to include an established Job in the map, chronology, and résumé without generating an article page. Keep its factual summary and confirmed metadata in the same Markdown file; leave its body empty. The detail view shows “Article forthcoming.” When the article is ready, write the body and change `article` to `true` (or omit it). Existing records default to `article: true`. Missing dates remain undated; approximate dates can be described in `period` without invented month positions.
+
+## Connections: second-pass review
+
+The second handoff adds seven Continuity connections and three new Influence connections, and updates the rationale on the existing Banjo Billy’s → Preparing for Improv Influence connection. They remain provisional for the next visual-density and editorial review. No connections were generated from skills or chronological adjacency. Pub Quiz Hosting is a minimal undated Job because the handoff supplied no dates, employer, or formal role. Carat remains untouched; the Liquor Store retains only its associated project.
