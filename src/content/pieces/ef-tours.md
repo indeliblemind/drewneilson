@@ -8,5 +8,5 @@ employer: "EF Tours"
 role: "Marketing"
 summary: "Vendor coordination, catalog printing and marketing asset management."
 article: false
-draft: false
+draft: true
 ---

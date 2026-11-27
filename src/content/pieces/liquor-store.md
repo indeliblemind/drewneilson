@@ -1,8 +1,8 @@
 ---
 # Metadata: recovered career manifest v0.3; dates omitted where unconfirmed.
 # Set article: true only when the Markdown body is ready to publish.
-title: "Neighborhood Liquor Store"
-label: "Neighborhood Liquor Store"
+title: "My Wine and Spirits Shoppe"
+label: "My Wine and Spirits Shoppe"
 kind: "job"
 employer: "Neighborhood Liquor Store"
 role: "Store Clerk"

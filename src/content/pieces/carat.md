@@ -8,5 +8,5 @@ employer: "Carat Interactive"
 role: "Paid Search Associate"
 summary: "Ad copy, keywords, paid search performance reporting; manual CSV compilation and Excel fundamentals."
 article: false
-draft: false
+draft: true
 ---

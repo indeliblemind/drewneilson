@@ -12,7 +12,7 @@ const {jobs,contexts,evidence}=resumeData(pieces,edges);
 const defaults=presentEvidence(evidence,[],'chronological');
 const allOrdered=[...defaults,...evidence.filter(e=>!e.default)];
 const independent=[...new Set(evidence.filter(e=>!e.contexts.length).map(e=>e.parentId))];
-const activeNodes=pieces.map(p=>({id:p.id,competencies:p.data.competencies??[],accomplishments:(p.data.accomplishments??[]).map(a=>({competencies:a.competencies??[]}))}));
+const activeNodes=pieces.map(p=>({id:p.id,kind:p.data.kind,competencies:p.data.competencies??[],accomplishments:(p.data.accomplishments??[]).map(a=>({competencies:a.competencies??[]}))}));
 ---
 <section class="section dynamic-resume" id="resume" aria-labelledby="resume-title">
  <div class="section-head"><h2 class="section-title" id="resume-title">03 / Résumé</h2><div class="resume-actions"><div class="resume-modes" role="group" aria-label="Résumé view" hidden><button type="button" class="chip active" data-resume-mode="chronological" aria-pressed="true">Chronological</button><button type="button" class="chip" data-resume-mode="relevance" aria-pressed="false">By relevance</button></div><button type="button" class="chip resume-print" data-print-resume hidden>Print / Save PDF</button></div></div>
@@ -28,6 +28,6 @@ const activeNodes=pieces.map(p=>({id:p.id,competencies:p.data.competencies??[],a
   <div data-resume-view="relevance" hidden><h3 class="resume-section-label">Professional evidence</h3><p class="resume-relevance-note">Employer, role, and dates remain attached to every accomplishment. With no competencies selected, the curated default evidence is shown in editorial order.</p><ul class="resume-accomplishments relevance-evidence" data-relevance-evidence>{allOrdered.map(item=><EvidenceItem item={item} context/>)}</ul></div>
   {(site.demo || site.resume.education.length>0) && <section class="resume-education" data-resume-placeholder={site.resume.education.length?undefined:true}><h3 class="resume-section-label">Education</h3>{site.resume.education.length?site.resume.education.map(item=><p><strong>{item.qualification}</strong><br/>{item.institution}{item.period&&` · ${item.period}`}</p>):<p class="resume-pending">Education details not yet supplied for this demonstration.</p>}</section>}
  </div>
- <script type="application/json" id="resume-data" set:html={JSON.stringify({evidence,nodes:activeNodes}).replace(/</g,'\\u003c')}/>
+ <script type="application/json" id="resume-data" set:html={JSON.stringify({evidence,nodes:activeNodes,edges}).replace(/</g,'\\u003c')}/>
 </section>
 <script>import '../scripts/dynamic-resume';</script>

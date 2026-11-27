@@ -45,6 +45,11 @@ if(chronology&&timeline){
  });
  // Preserve normal article navigation; returning from a résumé employer link
  // restores its matching timeline/network selection without changing résumé layout.
+ document.addEventListener('competencies:change',event=>{
+  const {selected,matchingIds}=(event as CustomEvent<{selected:string[];matchingIds:string[]}>).detail;
+  const matches=new Set(matchingIds);
+  buttons.forEach(button=>{const relevant=matches.has(button.dataset.jobId!);button.classList.toggle('strength-muted',selected.length>0&&!relevant);button.classList.toggle('strength-relevant',selected.length>0&&relevant);});
+ });
  const pendingKey='chronology-resume-selection';
  document.querySelectorAll<HTMLAnchorElement>('#resume a[href^="/pieces/"]').forEach(link=>{
   const id=link.getAttribute('href')!.split('/')[2];

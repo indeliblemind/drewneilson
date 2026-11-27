@@ -18,3 +18,14 @@ export function presentEvidence(evidence:Evidence[],selected:string[],mode:Resum
 export function matchingNodeIds(nodes:{id:string;competencies:string[];accomplishments?:{competencies:string[]}[]}[],selected:string[]){
  return new Set(nodes.filter(node=>!selected.length||relevanceScore([...node.competencies,...(node.accomplishments??[]).flatMap(a=>a.competencies)],selected)>0).map(n=>n.id));
 }
+
+// Inherit only through explicit Project -> Job membership, never arbitrary related
+// or informed connections. Shared tags then drive every homepage section.
+export function competencyAssociations<T extends {id:string;kind:string;competencies:string[];accomplishments?:{competencies:string[]}[]}>(nodes:T[],edges:{source:string;target:string;type:string}[]){
+ return nodes.map(node=>({...node,competencies:[...new Set([
+  ...node.competencies,
+  ...edges.filter(edge=>node.kind==='job'&&edge.type==='part-of'&&edge.target===node.id)
+   .flatMap(edge=>nodes.filter(child=>child.id===edge.source&&child.kind==='project'))
+   .flatMap(child=>[...child.competencies,...(child.accomplishments??[]).flatMap(item=>item.competencies)]),
+ ])]}));
+}

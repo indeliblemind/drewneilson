@@ -1,9 +1,10 @@
-import {presentEvidence,matchingNodeIds,type Evidence,type ResumeMode} from '../lib/resume-model';
+import {presentEvidence,matchingNodeIds,competencyAssociations,type Evidence,type ResumeMode} from '../lib/resume-model';
 import {competencies} from '../data/competencies';
 const root=document.querySelector<HTMLElement>('#resume');
 const payload=document.querySelector('#resume-data');
 if(root&&payload){
- const data=JSON.parse(payload.textContent!) as {evidence:Evidence[];nodes:{id:string;competencies:string[];accomplishments:{competencies:string[]}[]}[]};
+ const data=JSON.parse(payload.textContent!) as {evidence:Evidence[];edges:{source:string;target:string;type:string}[];nodes:{id:string;kind:string;competencies:string[];accomplishments:{competencies:string[]}[]}[]};
+ const associatedNodes=competencyAssociations(data.nodes,data.edges);
  const selected=new Set<string>();let mode:ResumeMode='chronological';
  const modeButtons=[...root.querySelectorAll<HTMLButtonElement>('[data-resume-mode]')];
  const competencyButtons=[...document.querySelectorAll<HTMLButtonElement>('[data-competency]')];
@@ -40,15 +41,14 @@ if(root&&payload){
   const names=competencies.filter(c=>selected.has(c.id)).map(c=>c.label);
   const extra=ranked.filter(e=>e.additional).length;
   root!.querySelector('[data-resume-status]')!.textContent=names.length?`${names.join(' / ')} · ${extra} additional ${extra===1?'accomplishment':'accomplishments'} revealed`:'Curated default evidence';
-  document.querySelector<HTMLElement>('[data-reset-competencies]')!.hidden=!selected.size;
+  document.querySelector('[data-reset-competencies]')!.setAttribute('aria-pressed',String(!selected.size));
   document.querySelector('[data-competency-status]')!.textContent=names.length?`${names.join(', ')} selected. Matching any selected competency.`:'No competency filter selected.';
-  const matches=matchingNodeIds(data.nodes,tags);
+  const matches=matchingNodeIds(associatedNodes,tags);
   document.dispatchEvent(new CustomEvent('competencies:change',{detail:{selected:tags,matchingIds:[...matches]}}));
  }
  competencyButtons.forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.competency!;if(selected.has(id))selected.delete(id);else selected.add(id);update();}));
  modeButtons.forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.resumeMode as ResumeMode;update();}));
- document.querySelector('[data-reset-competencies]')!.addEventListener('click',()=>{selected.clear();update();});
- document.addEventListener('portfolio:reset',()=>{selected.clear();mode='chronological';update();});
+ document.querySelector('[data-reset-competencies]')!.addEventListener('click',()=>{selected.clear();update();document.dispatchEvent(new Event('strengths:reset'));});
  document.addEventListener('network:ready',update);
  root.querySelector<HTMLElement>('.resume-modes')!.hidden=false;
  document.querySelector<HTMLElement>('.competency-bar')!.hidden=false;

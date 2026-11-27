@@ -31,6 +31,7 @@ const pieces = defineCollection({
    priority: z.number().default(0),
    supporting: z.string().optional(),
   })).default([]),
+  // Article publication is independent of node visibility.
   article: z.boolean().default(true),
   draft: z.boolean().default(true),
   sample: z.boolean().default(false),

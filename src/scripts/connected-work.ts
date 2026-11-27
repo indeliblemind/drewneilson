@@ -1,3 +1,4 @@
+import {competencies} from '../data/competencies';
 import {relations,type Edge} from '../lib/relations';
 interface Subject {id:string;name:string;title:string;type:'job'|'project'|'idea';desc:string;role:string;stage:string;attribution:string;url:string;chronology:null|{start:number;end:number;label:string;precision:string}}
 interface Moving extends Subject {x:number;y:number;vx:number;vy:number;tx:number;ty:number;anchorX:number;anchorY:number}
@@ -14,7 +15,7 @@ if(payload&&svg){
  function shape<K extends keyof SVGElementTagNameMap>(tag:K,attrs:Record<string,string|number>={}){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e;}
  function html<K extends keyof HTMLElementTagNameMap>(tag:K,text='',className=''){const e=document.createElement(tag);e.textContent=text;if(className)e.className=className;return e;}
  let selected:string|null=null,category='all',onlyRelated=false,active=false,frameCount=0,handle=0;
- let competencyActive=false;let competencyMatches=new Set(nodes.map(n=>n.id));
+ let strengthNames:string[]=[];let competencyActive=false;let competencyMatches=new Set(nodes.map(n=>n.id));
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const near=()=>selected?adjacent(selected):new Set<string>();
  const visible=(n:Moving)=>n.id===selected||(category==='all'||category===n.type)&&(!onlyRelated||!selected||near().has(n.id));
@@ -63,10 +64,12 @@ if(payload&&svg){
  }
  document.addEventListener('competencies:change',event=>{
   const detail=(event as CustomEvent<{selected:string[];matchingIds:string[]}>).detail;
-  competencyActive=detail.selected.length>0;competencyMatches=new Set(detail.matchingIds);updateCompetencyPresentation();
+  strengthNames=competencies.filter(c=>detail.selected.includes(c.id)).map(c=>c.label);
+  competencyActive=detail.selected.length>0;competencyMatches=new Set(detail.matchingIds);updateCompetencyPresentation();renderDetail();
  });
  function renderDetail(){
   const panel=document.querySelector('#detail')!;panel.replaceChildren();
+  if(!selected&&competencyActive){panel.append(html('div','Explore strengths','kicker'),html('h2',strengthNames.join(' / ')),html('p',`${competencyMatches.size} subjects match the selected strengths. Relevant jobs, supporting work, and résumé evidence are emphasized throughout the page.`),html('p','Select a subject to investigate it within this strength context.','meta'));return;}
   if(!selected){panel.append(html('div','Overview','kicker'),html('h2','Follow a connection.'),html('p','Choose a role in the chronology or any node in the map. The network reorganizes around the selection while the timeline stays put.'),html('p','Turn on Only related to hide unrelated subjects, or continue exploring the faded nodes.'));if(data.overviewNote)panel.append(html('p',data.overviewNote,'meta'));return;}
   const n=byId.get(selected)!,neighbors=near();
   panel.append(html('div',`Selected ${n.type}`,'kicker'),html('h2',n.title),html('div',[n.role,n.chronology?.label,n.stage].filter(Boolean).join(' · '),'meta'),html('p',n.desc));
@@ -124,9 +127,10 @@ if(payload&&svg){
  document.querySelectorAll<HTMLButtonElement>('[data-browse-id]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.browseId!,false);document.querySelector('#detail')!.scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});}));
  document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category!;reflow();}));
  const filter=document.querySelector<HTMLInputElement>('#only-related')!;filter.addEventListener('change',()=>{onlyRelated=filter.checked;reflow();});
- document.querySelector('[data-reset]')!.addEventListener('click',()=>{selected=null;category='all';onlyRelated=false;filter.checked=false;reflow();document.dispatchEvent(new Event('portfolio:reset'));});
+ document.querySelector('[data-reset]')!.addEventListener('click',()=>{selected=null;category='all';onlyRelated=false;filter.checked=false;reflow();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;reflow();}});
  svg.addEventListener('click',e=>{if(!(e.target as Element).closest('.node')){selected=null;reflow();}});
+ document.addEventListener('strengths:reset',()=>{selected=null;reflow();});
  motion.addEventListener('change',reflow);
  const requested=new URLSearchParams(location.search).get('subject');
  if(requested&&byId.has(requested))selected=requested;
