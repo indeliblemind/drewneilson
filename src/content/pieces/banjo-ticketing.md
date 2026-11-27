@@ -1,6 +1,7 @@
 ---
 # Verified launch copy; provenance in reference/launch-2026-11-26/AUDIT.md.
 title: "Banjo Billy's Website & Ticketing System"
+label: "Online Ticketing"
 kind: "project"
 summary: "In 2008, I was running the Denver operation of Banjo Billy's, a historical tour company that operated out of converted school buses. My boss, John Georgis, took reservations over the phone and wrote the names in a yellow steno pad."
 introduction: ""

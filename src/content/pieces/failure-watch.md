@@ -1,6 +1,7 @@
 ---
 # Final manuscript: Plan Sunday Shift Activities, handoff 4b56ee13; approved and saved.
 title: "Failure to Watch"
+label: "Quick Smash"
 kind: "project"
 summary: "Smash*It was expensive. We knew it, and so did our customers."
 introduction: ""
